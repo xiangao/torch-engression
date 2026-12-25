@@ -26,8 +26,8 @@ def get_act_func(name):
 class StoLayer(nn.Module):
     """Stochastic layer: concatenates random noise with input before linear transform.
 
-    This is the building block of engression's generative architecture.
-    Each forward pass produces a different output due to the injected noise.
+    Put the same x through this layer twice. We get different answers because we draw the
+    noise again. We use this feature to generate observations in engression.
 
     Args:
         in_dim (int): input dimension.
@@ -201,8 +201,8 @@ class StoNetBase(nn.Module):
                         require_grad=False, chunk_size=None):
         """Sample responses for one batch of inputs.
 
-        Uses chunked sampling to control memory usage. Instead of creating
-        x.repeat(sample_size, 1) all at once, processes in chunks.
+        Suppose we want 10,000 draws. We don’t need room for all of x.repeat(sample_size, 1)
+        at once. We can do a few draws at a time.
 
         Args:
             x (torch.Tensor): input (n, d_x).
@@ -289,9 +289,9 @@ class StoNetBase(nn.Module):
 class StoNet(StoNetBase):
     """Stochastic neural network for distributional regression.
 
-    Maps input x to a distribution over y by injecting noise at each layer.
-    Two forward passes with the same x produce different outputs, enabling
-    distributional learning via energy score loss.
+    Suppose we held x fixed and ran the network a thousand times. We would have a thousand
+    draws of y since we add noise at each layer. To learn the distribution with the energy
+    score loss we use two draws for the same x.
 
     Args:
         in_dim (int): input dimension.

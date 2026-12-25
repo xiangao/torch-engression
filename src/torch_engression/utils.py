@@ -8,7 +8,7 @@ _CUDA_USABLE = None
 
 
 def cuda_is_usable():
-    """Return True only when CUDA is available and can execute a tiny op."""
+    """Suppose CUDA is listed but we can’t do a calculation with it. We try a small operation first and return True only if it works."""
     global _CUDA_USABLE
     if _CUDA_USABLE is not None:
         return _CUDA_USABLE

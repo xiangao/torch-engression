@@ -50,7 +50,8 @@ def energy_loss(x_true, x_est, beta=1, verbose=True):
 def energy_loss_two_sample(x0, x, xp, x0p=None, beta=1, verbose=True, weights=None):
     """Energy score loss for training (two-sample estimator).
 
-    More efficient than energy_loss — uses only two forward passes instead of m.
+    How many times do we have to run the network? With energy_loss we need m forward passes.
+    Here we need only two.
 
     Args:
         x0 (torch.Tensor): sample from true distribution.
